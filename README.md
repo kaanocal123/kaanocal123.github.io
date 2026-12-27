@@ -3,7 +3,7 @@
 Site for the mobile games of Kaan Ocal (Istanbul).
 
 - `index.html` — home, game list, support
-- `alien-defense/` — Alien Defense: Mayhem game page
+- `alien-defense-mayhem/` — Alien Defense: Mayhem game page
 - `img/` — shared images
 - `app-ads.txt` — AdMob verification (do not delete)
 

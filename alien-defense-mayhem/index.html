@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alien Defense: Mayhem — iOS Tower Defense Game</title>
+<meta name="description" content="Alien Defense Mayhem is a free iOS tower defense game. Three elemental towers, but the core can only fully power two at a time. Orbital strikes, offline progression and a Path of Exile style skill tree.">
+<link rel="canonical" href="https://kaanocal123.github.io/alien-defense-mayhem/">
+<meta name="theme-color" content="#06050a">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alien Defense: Mayhem — iOS Tower Defense Game">
+<meta property="og:description" content="Three elemental towers. The core can only fully power two at a time. Free on iOS.">
+<meta property="og:url" content="https://kaanocal123.github.io/alien-defense-mayhem/">
+<meta property="og:image" content="https://kaanocal123.github.io/img/alien-defense-mayhem-skill-tree.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../img/alien-defense-mayhem-icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iceberg&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Alien Defense: Mayhem",
+  "alternateName": "Alien Defense Mayhem",
+  "operatingSystem": "iOS",
+  "applicationCategory": "GameApplication",
+  "genre": "Tower Defense",
+  "url": "https://kaanocal123.github.io/alien-defense-mayhem/",
+  "installUrl": "https://apps.apple.com/app/id6834437446",
+  "image": "https://kaanocal123.github.io/img/alien-defense-mayhem-icon.jpg",
+  "screenshot": [
+    "https://kaanocal123.github.io/img/alien-defense-mayhem-skill-tree.jpg",
+    "https://kaanocal123.github.io/img/alien-defense-mayhem-research.jpg",
+    "https://kaanocal123.github.io/img/alien-defense-mayhem-orbital-strikes.jpg",
+    "https://kaanocal123.github.io/img/alien-defense-mayhem-tower-upgrades.jpg",
+    "https://kaanocal123.github.io/img/alien-defense-mayhem-gameplay.jpg"
+  ],
+  "author": { "@type": "Person", "name": "Kaan Ocal", "url": "https://kaanocal.art" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<style>
+:root{
+  --bg:#06050a;
+  --panel:#0d0b14;
+  --line:#221c2e;
+  --gold:#e8a33d;
+  --gold-soft:#f3c782;
+  --text:#e7e3ef;
+  --muted:#9c94ad;
+  --fire:#ff5a3c;
+  --volt:#4aa8ff;
+  --rad:#6ce06c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Iceberg,Inter,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.15;margin:0}
+a{color:var(--gold-soft)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(6,5,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:64px}
+.bar img{width:34px;height:34px;border-radius:9px}
+.bar .name{font-family:Iceberg,sans-serif;font-size:19px}
+.bar nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
+.bar nav a{color:var(--muted);text-decoration:none}
+.bar nav a:hover{color:var(--text)}
+@media(max-width:720px){.bar nav{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:92px 0 76px;text-align:center}
+.hero::before{
+  content:"";position:absolute;inset:-40% 0 auto 50%;transform:translateX(-50%);
+  width:1100px;height:1100px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(232,163,61,.16) 0%,rgba(232,163,61,.05) 38%,transparent 66%);
+}
+.hero>*{position:relative}
+.hero .icon{width:112px;height:112px;border-radius:26px;margin-bottom:26px;box-shadow:0 0 70px rgba(232,163,61,.3)}
+.hero h1{font-size:clamp(40px,7vw,70px);color:#fff}
+.hero .tag{color:var(--gold);font-family:Iceberg,sans-serif;font-size:clamp(17px,2.4vw,21px);margin-top:10px}
+.hero p.lede{max-width:620px;margin:24px auto 0;color:var(--muted);font-size:18px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13.5px;color:var(--muted)}
+
+.cta{
+  display:inline-flex;align-items:center;gap:11px;margin-top:34px;
+  background:var(--gold);color:#17110a;text-decoration:none;font-weight:600;
+  padding:15px 30px;border-radius:13px;font-size:17px;
+  box-shadow:0 10px 36px rgba(232,163,61,.28);transition:transform .15s ease,box-shadow .15s ease;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 44px rgba(232,163,61,.4)}
+.cta svg{width:19px;height:19px;fill:#17110a}
+.free{display:block;margin-top:12px;color:var(--muted);font-size:14px}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(27px,4vw,36px);color:#fff}
+section .sub{color:var(--muted);margin-top:12px;max-width:620px}
+
+/* towers */
+.towers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+@media(max-width:720px){.towers{grid-template-columns:1fr}}
+.tower{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px}
+.tower .dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:9px;vertical-align:1px}
+.tower h3{font-size:20px;display:flex;align-items:center}
+.tower p{margin:10px 0 0;color:var(--muted);font-size:15.5px}
+.f .dot{background:var(--fire);box-shadow:0 0 14px var(--fire)}
+.v .dot{background:var(--volt);box-shadow:0 0 14px var(--volt)}
+.r .dot{background:var(--rad);box-shadow:0 0 14px var(--rad)}
+
+/* shots */
+.shots{display:flex;gap:18px;overflow-x:auto;margin-top:38px;padding-bottom:14px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:0 0 250px;scroll-snap-align:start}
+.shots img{width:100%;height:auto;aspect-ratio:1206/2622;border-radius:14px;border:1px solid var(--line);display:block}
+.shots figcaption{color:var(--muted);font-size:14px;margin-top:10px;text-align:center}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:38px}
+@media(max-width:720px){.feats{grid-template-columns:1fr}}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px}
+.feat h3{font-size:19px;color:var(--gold-soft)}
+.feat p{margin:9px 0 0;color:var(--muted);font-size:15.5px}
+
+/* trailer */
+.video{position:relative;padding-top:56.25%;margin-top:34px;border-radius:15px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+footer{border-top:1px solid var(--line);padding:46px 0 64px;color:var(--muted);font-size:15px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.flinks{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="../" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit"><img src="../img/alien-defense-mayhem-icon.jpg" alt="Alien Defense: Mayhem app icon"><span class="name">Alien Defense: Mayhem</span></a>
+    <nav>
+      <a href="#towers">Towers</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#features">Features</a>
+      <a href="#support">Support</a>
+      <a href="../">All games</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <img class="icon" src="../img/alien-defense-mayhem-icon.jpg" alt="Alien Defense Mayhem game icon">
+    <h1>Alien Defense: Mayhem</h1>
+    <div class="tag">3 Colors. 2 Towers. 1 Choice.</div>
+    <p class="lede">An endless swarm wants its energy source back. You have three elemental towers — but the core can only fully power two of them at a time.</p>
+    <div class="badges">
+      <span class="badge">iOS</span>
+      <span class="badge">Tower Defense</span>
+      <span class="badge">Idle &amp; Active</span>
+      <span class="badge">Solo developed</span>
+    </div>
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6834437446?pt=129795934&amp;ct=website&amp;mt=8">
+      <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+      Download on the App Store
+    </a>
+    <span class="free">Free · In-app purchases · iPhone</span>
+  </div>
+</div>
+
+<section id="towers">
+  <div class="wrap">
+    <h2>Power is the resource</h2>
+    <p class="sub">Each tower only hits its own color. Whichever one you leave dim is the color that walks straight through you. Shifting power is the whole game.</p>
+    <div class="towers">
+      <div class="tower f"><h3><span class="dot"></span>Fire</h3><p>Burns through red swarms. Branches into lava fields or a single boss-melting strike.</p></div>
+      <div class="tower v"><h3><span class="dot"></span>Voltage</h3><p>Chains across blue waves. Builds toward web-shaped storms that clear the screen.</p></div>
+      <div class="tower r"><h3><span class="dot"></span>Radiation</h3><p>Poisons and slows green enemies. Damage that keeps working long after the shot.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screenshots">
+  <div class="wrap">
+    <h2>Screenshots</h2>
+    <p class="sub">Alien Defense Mayhem on iPhone.</p>
+    <div class="shots">
+      <figure><img src="../img/alien-defense-mayhem-skill-tree.jpg" alt="Alien Defense Mayhem skill tree screen with Path of Exile style branching nodes" loading="lazy" width="1206" height="2622"><figcaption>Skill tree</figcaption></figure>
+      <figure><img src="../img/alien-defense-mayhem-research.jpg" alt="Alien Defense Mayhem research lab screen with Isotope upgrades" loading="lazy" width="1206" height="2622"><figcaption>Research lab</figcaption></figure>
+      <figure><img src="../img/alien-defense-mayhem-orbital-strikes.jpg" alt="Alien Defense Mayhem orbital weapons upgrade screen" loading="lazy" width="1206" height="2622"><figcaption>Orbital strikes</figcaption></figure>
+      <figure><img src="../img/alien-defense-mayhem-tower-upgrades.jpg" alt="Alien Defense Mayhem tower upgrade tree with Mk4 and Mk5 branches" loading="lazy" width="1206" height="2622"><figcaption>Tower upgrades</figcaption></figure>
+      <figure><img src="../img/alien-defense-mayhem-gameplay.jpg" alt="Alien Defense Mayhem gameplay with towers firing at an alien swarm" loading="lazy" width="1206" height="2622"><figcaption>Gameplay</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What you are building</h2>
+    <div class="feats">
+      <div class="feat"><h3>Orbital strikes</h3><p>Meteors, lightning, radiation bombs, a tower buff and an emergency heal. Five last-second answers, each on its own cooldown.</p></div>
+      <div class="feat"><h3>It keeps playing without you</h3><p>Your towers fight while the app is closed. Come back to a run in progress and a pile of Isotope to spend.</p></div>
+      <div class="feat"><h3>A skill tree worth the name</h3><p>Account levels give skill points. The tree branches out from the core the way Path of Exile does — builds, not a checklist.</p></div>
+      <div class="feat"><h3>Ten planets</h3><p>Each one harder than the last, each one paying better. Bosses every 10 waves, an Uber boss every 50.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAILER: video hazir olunca asagidaki yorumu kaldir ve VIDEO_ID yerine YouTube video kimligini yaz
+<section id="trailer">
+  <div class="wrap">
+    <h2>Trailer</h2>
+    <p class="sub">Thirty seconds of what a late run looks like.</p>
+    <!- - TRAILER: replace VIDEO_ID below with the YouTube video id, then delete this comment - ->
+    <div class="video">
+      <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="Alien Defense Mayhem official trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+
+-->
+
+<section>
+  <div class="wrap" style="text-align:center">
+    <h2>Hold the core</h2>
+    <p class="sub" style="margin:12px auto 0">Free to play. No forced ads — watch one for double rewards after a run, or don't.</p>
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6834437446?pt=129795934&amp;ct=website-footer&amp;mt=8">
+      <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+      Download on the App Store
+    </a>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <h2>Support</h2>
+    <p class="sub">Questions, bug reports or a problem with a purchase — write to me and you will get a reply.</p>
+    <p style="margin-top:18px;font-size:18px"><a href="mailto:kaanocal.studio@gmail.com">kaanocal.studio@gmail.com</a></p>
+    <p class="sub" style="margin-top:22px">Sorularınız, hata bildirimleriniz veya satın alma ile ilgili sorunlarınız için yukarıdaki adrese yazabilirsiniz.</p>
+    <p class="sub" style="margin-top:18px"><a href="https://kaanocal123.github.io/aliendefence-privacy/privacy.html">Privacy Policy</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
+      <a href="https://kaanocal.art">Portfolio</a>
+      <a href="https://www.linkedin.com/in/kaanocal">LinkedIn</a>
+      <a href="https://apps.apple.com/app/id6834437446">App Store</a>
+      <a href="https://kaanocal123.github.io/aliendefence-privacy/privacy.html">Privacy Policy</a>
+    </div>
+    <p style="margin:0">Alien Defense: Mayhem is designed and built solo in Istanbul by Kaan Ocal.</p>
+  </div>
+</footer>
+
+</body>
+</html>
