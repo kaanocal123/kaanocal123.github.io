@@ -1,11 +1,10 @@
-# Alien Defense: Mayhem — Support
+# kaanocal123.github.io
 
-Questions, bug reports or purchase issues? Email us and we'll get back to you.
+Site for the mobile games of Kaan Ocal (Istanbul).
 
-**Email:** kaanocal.studio@gmail.com
+- `index.html` — home, game list, support
+- `alien-defense/` — Alien Defense: Mayhem game page
+- `img/` — shared images
+- `app-ads.txt` — AdMob verification (do not delete)
 
-**Privacy Policy:** https://kaanocal123.github.io/aliendefence-privacy/privacy.html
-
----
-
-**Destek (Türkçe):** Soru, hata bildirimi veya satın alma sorunları için kaanocal.studio@gmail.com adresine yazabilirsin.
+Support: kaanocal.studio@gmail.com
